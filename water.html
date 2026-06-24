@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white h-screen flex flex-col items-center justify-center">
+
+    <div id="alarm-box" class="hidden fixed inset-0 bg-red-600 z-50 flex flex-col items-center justify-center p-6">
+        <h1 class="text-4xl font-black mb-4">🚨 ऑर्डर रेडी!</h1>
+        <p class="text-xl mb-8" id="timer-text">जल्दी उठाएं! 30 सेकंड</p>
+        <button onclick="pickOrder()" class="w-64 h-64 bg-white text-red-600 rounded-full font-black text-3xl shadow-2xl">PICK (उठाया)</button>
+    </div>
+
+    <script>
+        function pickOrder() {
+            document.getElementById('alarm-box').classList.add('hidden');
+            // यहाँ डेटाबेस में 'वेटर का नाम' और 'टाइम' अपडेट होगा
+            alert("ऑर्डर अमित ने 12 सेकंड में उठाया!");
+        }
+        
+        // किचन से सिग्नल आने पर यह फंक्शन चलेगा
+        function startAlert() {
+            document.getElementById('alarm-box').classList.remove('hidden');
+            let timeLeft = 30;
+            let timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-text').innerText = "जल्दी उठाएं! " + timeLeft + " सेकंड";
+                if(timeLeft <= 0) {
+                    clearInterval(timer);
+                    // टाइम खत्म होने पर डैशबोर्ड को 'Alert' भेजेगा
+                    alert("समय खत्म! डैशबोर्ड को अलर्ट भेजा जा रहा है...");
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

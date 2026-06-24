@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional KDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .alert-bg { animation: flash 1s infinite; background-color: #dc2626 !important; }
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-black text-white p-4 h-screen">
+
+    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-2">
+        <h1 class="text-2xl font-black text-yellow-500">👨‍🍳 किचन लाइव</h1>
+        <div id="clock" class="text-gray-400 font-mono">11:51 AM</div>
+    </div>
+
+    <div id="order-board" class="grid grid-cols-1 gap-4">
+        <div id="card-05" class="bg-gray-900 p-6 rounded-2xl border-l-8 border-yellow-500 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-3xl font-black">टेबल #05</h2>
+                <span class="text-red-400 font-bold animate-pulse text-lg">10 मिनट हुए</span>
+            </div>
+            <ul class="text-xl mb-4 space-y-2">
+                <li>• 2x फ्राइड राइस (Full)</li>
+                <li>• 1x चिली चिकन (Half)</li>
+            </ul>
+            <div class="bg-gray-800 p-3 rounded-lg text-sm text-gray-300 italic mb-6 border border-gray-700">
+                नोट: मिर्ची कम रखें, विदाउट अनियन।
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="notifyWaiter('05')" class="bg-blue-600 py-4 rounded-xl font-bold text-lg">वेटर को बुलाएं</button>
+                <button onclick="document.getElementById('card-05').remove()" class="bg-green-600 py-4 rounded-xl font-black text-lg">रेडी (Served)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alert-popup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 alert-bg">
+        <div class="bg-white text-black p-8 rounded-3xl w-full max-w-sm text-center">
+            <h2 class="text-4xl font-black mb-4">🚨 नया ऑर्डर!</h2>
+            <p class="text-2xl font-bold mb-6">टेबल #05</p>
+            <button onclick="closeAlert()" class="w-full bg-black text-white py-6 rounded-2xl font-black text-xl">स्वीकार करें</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+
+        // ऑर्डर आने पर ये फंक्शन चलेगा
+        function showNewOrder() {
+            document.getElementById('alert-popup').classList.remove('hidden');
+            audio.loop = true;
+            audio.play();
+        }
+
+        function closeAlert() {
+            document.getElementById('alert-popup').classList.add('hidden');
+            audio.pause();
+        }
+
+        function notifyWaiter(table) {
+            alert("वेटर को सूचित कर दिया गया है!");
+        }
+
+        // टेस्टिंग के लिए 5 सेकंड में ऑटो-अलर्ट
+        setTimeout(showNewOrder, 5000);
+    </script>
+</body>
+</html>

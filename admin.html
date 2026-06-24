@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoZiil Founder HQ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #000000; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .card { background: #0a0a0a; border: 1px solid #1f1f1f; border-radius: 16px; padding: 20px; }
+        .toggle-on { color: #10b981; } /* हरा */
+        .toggle-off { color: #ef4444; } /* लाल */
+    </style>
+</head>
+<body class="p-8">
+
+<div class="max-w-7xl mx-auto">
+    <div class="mb-10">
+        <h1 class="text-4xl font-black">RestoZiil <span class="text-blue-500">Founder</span></h1>
+        <p class="text-gray-500 text-sm">कमांड सेंटर - सभी फीचर्स और कंट्रोल</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="card"><p class="text-gray-500 text-[10px] uppercase">कुल रेवेन्यू</p><h2 class="text-2xl font-bold">₹42,80,000</h2></div>
+        <div class="card border-l-4 border-emerald-500"><p class="text-gray-500 text-[10px] uppercase">एक्टिव प्रीमियम</p><h2 class="text-2xl font-bold">1,204</h2></div>
+        <div class="card border-l-4 border-red-500"><p class="text-gray-500 text-[10px] uppercase">फ्री यूजर (घाटा)</p><h2 class="text-2xl font-bold">89</h2></div>
+        <div class="card"><p class="text-gray-500 text-[10px] uppercase">इमरजेंसी अलर्ट्स</p><h2 class="text-2xl font-bold text-red-500">03</h2></div>
+    </div>
+
+    <div class="card mb-8">
+        <h3 class="text-xs font-bold text-gray-400 mb-6 uppercase">सिस्टम ऑटोमेशन कंट्रोल्स</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-black p-4 rounded-xl border border-gray-800 flex justify-between items-center">
+                <span class="text-xs font-bold">Logo Fetching</span>
+                <i class="fa-solid fa-toggle-on text-2xl toggle-on cursor-pointer"></i>
+            </div>
+            <div class="bg-black p-4 rounded-xl border border-gray-800 flex justify-between items-center">
+                <span class="text-xs font-bold">Best Seller</span>
+                <i class="fa-solid fa-toggle-on text-2xl toggle-on cursor-pointer"></i>
+            </div>
+            <div class="bg-black p-4 rounded-xl border border-gray-800 flex justify-between items-center">
+                <span class="text-xs font-bold">WhatsApp Sync</span>
+                <i class="fa-solid fa-toggle-on text-2xl toggle-on cursor-pointer"></i>
+            </div>
+            <div class="bg-black p-4 rounded-xl border border-gray-800 flex justify-between items-center">
+                <span class="text-xs font-bold">Auto-Billing</span>
+                <i class="fa-solid fa-toggle-off text-2xl toggle-off cursor-pointer"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="text-xs font-bold text-gray-400 mb-6 uppercase">स्टोर डायरेक्टरी एंड एक्सेस कंट्रोल</h3>
+        <table class="w-full text-left">
+            <thead class="text-gray-600 text-[10px] uppercase">
+                <tr><th class="pb-4">होटल का नाम</th><th class="pb-4">प्लान स्टेटस</th><th class="pb-4">एक्शन</th><th class="pb-4 text-right">किल स्विच</th></tr>
+            </thead>
+            <tbody class="text-sm">
+                <tr class="border-t border-gray-900">
+                    <td class="py-6 font-bold">Anil Cafe, Varanasi</td>
+                    <td class="py-6 text-red-500">Free/Loss</td>
+                    <td class="py-6"><button class="bg-gray-800 px-3 py-1 rounded text-[10px]">अपग्रेड</button></td>
+                    <td class="py-6 text-right"><i class="fa-solid fa-toggle-on text-2xl toggle-on cursor-pointer"></i></td>
+                </tr>
+                <tr class="border-t border-gray-900">
+                    <td class="py-6 font-bold">Royal Dining, Delhi</td>
+                    <td class="py-6 text-emerald-500">Premium</td>
+                    <td class="py-6"><button class="bg-gray-800 px-3 py-1 rounded text-[10px]">विवरण</button></td>
+                    <td class="py-6 text-right"><i class="fa-solid fa-toggle-on text-2xl toggle-on cursor-pointer"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-8 flex gap-4">
+        <button class="bg-red-900 text-red-400 px-8 py-3 rounded-xl text-xs font-bold hover:bg-red-800">GLOBAL EMERGENCY SHUTDOWN</button>
+        <button class="bg-white text-black px-8 py-3 rounded-xl text-xs font-bold hover:bg-gray-200">EXPORT DATABASE</button>
+    </div>
+</div>
+
+</body>
+</html>

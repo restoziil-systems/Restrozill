@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneBite | Premium Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f0f0f; font-family: 'Inter', sans-serif; }
+        .dish-card { background: #1a1a1a; border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid #333; }
+        .gold-btn { background: #ffcc00; color: #000; font-weight: 900; }
+        .input-note { background: #2a2a2a; color: #fff; border-radius: 10px; width: 100%; padding: 10px; font-size: 12px; margin-top: 10px; }
+    </style>
+</head>
+<body class="text-white pb-24">
+
+    <header class="p-8 text-center border-b border-gray-800">
+        <h1 class="text-4xl font-black text-[#ffcc00] tracking-tighter">ONEBITE</h1>
+        <p class="text-gray-500 uppercase tracking-widest text-xs mt-2">Premium Dining Experience</p>
+        <div id="wait-time" class="mt-4 bg-gray-900 px-4 py-1 inline-block rounded-full text-[10px] text-[#ffcc00] border border-[#ffcc00]">
+            ⏳ ESTIMATED WAIT: 15 MINS
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto p-4 mt-4">
+        
+        <div class="mb-6">
+            <h2 class="text-xl font-bold border-l-4 border-[#ffcc00] pl-3 mb-6">MAIN COURSE</h2>
+            
+            <div class="dish-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Fried Rice <span class="text-green-500 ml-2 text-[10px]">● VEG</span></h3>
+                        <p class="text-[#ffcc00] font-black mt-1">$7.00</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="bg-gray-800 w-10 h-10 rounded-full font-bold">-</button>
+                        <span class="font-bold w-6 text-center">0</span>
+                        <button class="bg-gray-800 w-10 h-10 rounded-full font-bold">+</button>
+                    </div>
+                </div>
+                <div class="flex gap-2 mt-4">
+                    <button class="bg-gray-800 px-6 py-2 rounded-lg text-xs font-bold">HALF</button>
+                    <button class="bg-[#ffcc00] text-black px-6 py-2 rounded-lg text-xs font-bold">FULL</button>
+                </div>
+                <input type="text" placeholder="Add special instructions (e.g., spicy, no onion)..." class="input-note">
+            </div>
+
+            <div class="dish-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Chili Chicken <span class="text-red-500 ml-2 text-[10px]">● NON-VEG</span></h3>
+                        <p class="text-[#ffcc00] font-black mt-1">$12.00</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="bg-gray-800 w-10 h-10 rounded-full font-bold">-</button>
+                        <span class="font-bold w-6 text-center">0</span>
+                        <button class="bg-gray-800 w-10 h-10 rounded-full font-bold">+</button>
+                    </div>
+                </div>
+                <div class="flex gap-2 mt-4">
+                    <button class="bg-gray-800 px-6 py-2 rounded-lg text-xs font-bold">HALF</button>
+                    <button class="bg-[#ffcc00] text-black px-6 py-2 rounded-lg text-xs font-bold">FULL</button>
+                </div>
+                <input type="text" placeholder="Add special instructions..." class="input-note">
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 w-full p-4 bg-[#0f0f0f] border-t border-gray-800">
+        <div id="action-bar" class="max-w-xl mx-auto">
+            <div class="flex justify-between text-xs mb-4 text-gray-400">
+                <span>Subtotal: $19.00</span>
+                <span>GST (5%): $0.95</span>
+            </div>
+            
+            <div class="flex gap-3">
+                <button class="flex-1 bg-white text-black font-black py-4 rounded-xl">DINE-IN</button>
+                <button class="flex-1 border-2 border-white text-white font-black py-4 rounded-xl">TAKEAWAY</button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

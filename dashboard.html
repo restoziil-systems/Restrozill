@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .module { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 24px; padding: 24px; margin-bottom: 24px; transition: 0.3s; }
+        .module:hover { border-color: #4f46e5; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .gradient-qr { background: linear-gradient(135deg, #ef4444 0%, #3b82f6 100%); }
+        .popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .popup-content { background: white; width: 90%; max-width: 500px; margin: 10% auto; padding: 30px; border-radius: 24px; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl font-black text-slate-900">कंट्रोल सेंटर</h1>
+            <p class="text-gray-500">आपका ऑल-इन-वन बिजनेस डैशबोर्ड</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="module !mb-0">
+                <p class="text-[10px] uppercase font-bold text-gray-400">आज की कमाई</p>
+                <h2 class="text-3xl font-black text-indigo-600">₹32,450</h2>
+            </div>
+            <div class="module !mb-0">
+                <p class="text-[10px] uppercase font-bold text-gray-400">लाइव ऑर्डर</p>
+                <div id="owner-alert-box" class="hidden bg-red-600 p-4 rounded-2xl mb-6 animate-pulse border-4 border-red-800 shadow-xl">
+    <p class="font-black text-lg text-white">⚠️ अलर्ट: वेटर रिस्पॉन्स पेंडिंग</p>
+    <p class="text-sm text-white opacity-90">टेबल #05 का ऑर्डर 30 सेकंड से पेंडिंग है!</p>
+</div>
+
+                <h2 class="text-3xl font-black text-red-600">12 पेंडिंग</h2>
+            </div>
+        </div>
+
+        <div class="module gradient-qr text-white">
+            <h2 class="text-xl font-bold mb-4">📱 QR ब्रांडिंग एडिटर</h2>
+            <div class="flex flex-col gap-3">
+                <input type="text" placeholder="अपना होटल नाम डालें..." class="p-4 rounded-xl text-gray-900">
+                <button class="bg-white text-red-600 py-3 rounded-xl font-bold">QR कोड जनरेट करें</button>
+            </div>
+        </div>
+
+        <div id="feature-list">
+            <div class="module"><h3 class="font-bold">📦 स्टॉक मैनेजमेंट</h3><p class="text-xs text-gray-500 mb-2">इन्वेंटरी ट्रैक करें</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">👥 स्टाफ मैनेजमेंट</h3><p class="text-xs text-gray-500 mb-2">एक्सेस कंट्रोल</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">📸 AR डिश एडिटर</h3><p class="text-xs text-gray-500 mb-2">3D मेनू मैनेज करें</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">💬 WhatsApp मार्केटिंग</h3><p class="text-xs text-gray-500 mb-2">बल्क मैसेजिंग</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">⭐ Google रिव्यु लूप</h3><p class="text-xs text-gray-500 mb-2">ऑटो-फीडबैक</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">🏷️ डिस्काउंट कूपन</h3><p class="text-xs text-gray-500 mb-2">ऑफर मैनेज करें</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">📊 फाइनेंशियल रिपोर्ट</h3><p class="text-xs text-gray-500 mb-2">GST और सेल रिपोर्ट</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">🛑 ग्लोबल शटडाउन</h3><p class="text-xs text-red-500 mb-2 font-bold">आपातकालीन बटन</p><button onclick="openPopup()" class="w-full bg-red-600 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">🔔 नोटिफिकेशन सेंटर</h3><p class="text-xs text-gray-500 mb-2">अलर्ट मैनेज करें</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            <div class="module"><h3 class="font-bold">⚙️ जनरल सेटिंग</h3><p class="text-xs text-gray-500 mb-2">सिस्टम प्रीफरेंस</p><button onclick="openPopup()" class="w-full bg-slate-900 text-white py-2 rounded-lg text-xs">ओपन</button></div>
+            </div>
+    </div>
+
+    <div id="modal" class="popup">
+        <div class="popup-content">
+            <h2 class="text-xl font-bold mb-4">एडिटर मोड</h2>
+            <p class="mb-6">यहाँ आप हर फीचर को अपनी मर्जी से कंट्रोल कर सकते हैं।</p>
+            <button onclick="closePopup()" class="w-full bg-indigo-600 text-white py-3 rounded-xl">सेव और बंद करें</button>
+        </div>
+    </div>
+
+    <script>
+        function openPopup() { document.getElementById('modal').style.display = 'block'; }
+        function closePopup() { document.getElementById('modal').style.display = 'none'; }
+    </script>
+</body>
+</html>

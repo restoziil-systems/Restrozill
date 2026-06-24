@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoZiil | Ultimate Founder Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(10, 10, 10, 0.9); border: 1px solid #222; border-radius: 24px; }
+        .btn-gradient { background: linear-gradient(45deg, #2563eb, #1d4ed8); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="flex justify-between items-center mb-10">
+        <div>
+            <h1 class="text-4xl font-black">RestoZiil <span class="text-blue-500">Pro</span></h1>
+            <p class="text-gray-400 text-sm">कमांड सेंटर: एआर, ऑटोमेशन, और पेमेंट मैनेजमेंट</p>
+        </div>
+        <div class="flex gap-4">
+            <button class="bg-red-900 text-red-400 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest">Global Shutdown</button>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <div class="glass p-6">
+            <h3 class="font-bold mb-4 flex items-center"><i class="fa-solid fa-box mr-2 text-orange-500"></i> स्टॉक एंड इन्वेंटरी</h3>
+            <div class="space-y-3 text-xs">
+                <div class="flex justify-between"><span>दूध (Stock)</span><span class="text-red-500">2L (Low)</span></div>
+                <div class="flex justify-between"><span>पनीर</span><span class="text-green-500">10KG</span></div>
+                <button class="w-full bg-gray-800 p-2 rounded mt-2">स्टॉक अपडेट करें</button>
+            </div>
+        </div>
+
+        <div class="glass p-6">
+            <h3 class="font-bold mb-4 flex items-center"><i class="fa-solid fa-cube mr-2 text-purple-500"></i> AR & मेन्यू कंट्रोल</h3>
+            <div class="space-y-3">
+                <button class="w-full bg-purple-900/30 text-purple-400 p-2 rounded text-[10px] font-bold uppercase">Add AR Dish (Scan)</button>
+                <button class="w-full bg-gray-800 p-2 rounded text-[10px]">Normal Photo (Upload)</button>
+                <button class="w-full bg-gray-800 p-2 rounded text-[10px]">Edit Price/Description</button>
+            </div>
+        </div>
+
+        <div class="glass p-6">
+            <h3 class="font-bold mb-4 flex items-center"><i class="fa-solid fa-wallet mr-2 text-emerald-500"></i> पेमेंट एंड ट्रांजैक्शन</h3>
+            <div class="space-y-3 text-xs">
+                <div class="flex justify-between"><span>आज की कमाई</span><span class="text-emerald-400">₹15,800</span></div>
+                <div class="flex justify-between"><span>पेंडिंग बिल</span><span class="text-red-400">3</span></div>
+                <button class="w-full bg-emerald-900/30 text-emerald-400 p-2 rounded mt-2">हिस्ट्री देखें</button>
+            </div>
+        </div>
+
+        <div class="glass p-6">
+            <h3 class="font-bold mb-4 flex items-center"><i class="fa-solid fa-robot mr-2 text-blue-500"></i> स्टाफ एंड ऑटोमेशन</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between text-xs"><span>राहुल (वेटर)</span><i class="fa-solid fa-trash text-red-500"></i></div>
+                <div class="flex justify-between text-xs"><span>व्हाट्सएप सिंक</span><i class="fa-solid fa-toggle-on text-blue-500"></i></div>
+                <button class="w-full bg-blue-600 p-2 rounded text-[10px] font-bold mt-2">+ नया वर्कर</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass mt-8 p-8">
+        <h3 class="font-bold mb-6">हालिया ऑर्डर्स & रिव्यु स्टेटस</h3>
+        <table class="w-full text-left text-sm">
+            <thead class="text-gray-500 uppercase text-[10px]">
+                <tr><th class="pb-4">ऑर्डर आईडी</th><th class="pb-4">कस्टमर नंबर</th><th class="pb-4">पेमेंट</th><th class="pb-4">फीडबैक</th></tr>
+            </thead>
+            <tbody>
+                <tr class="border-t border-gray-900">
+                    <td class="py-4">#RZ-901</td>
+                    <td class="py-4">+91 98XXX XXXX</td>
+                    <td class="py-4 text-emerald-500">Paid</td>
+                    <td class="py-4"><button class="text-blue-400">Google Link Sent</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button class="glass py-4 hover:bg-gray-900 text-xs">Download Report (Excel)</button>
+        <button class="glass py-4 hover:bg-gray-900 text-xs">Customer CRM List</button>
+        <button class="glass py-4 hover:bg-gray-900 text-xs">Edit ThankYou Screen</button>
+        <button class="glass py-4 hover:bg-gray-900 text-xs">System Logs</button>
+    </div>
+
+</body>
+</html>
