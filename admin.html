@@ -1,3 +1,33 @@
+<div id="login-section" style="max-width: 300px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+    <h2 style="text-align: center;">Login</h2>
+    <input type="email" id="login-email" placeholder="Email" style="width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box;">
+    <input type="password" id="login-password" placeholder="Password" style="width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box;">
+    <button id="login-btn" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer;">Login</button>
+    <p id="status-msg" style="text-align: center; margin-top: 10px;"></p>
+</div>
+
+<script type="module">
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.0/firebase-auth.js";
+    
+    const auth = getAuth();
+    const loginBtn = document.getElementById('login-btn');
+    const statusMsg = document.getElementById('status-msg');
+
+    loginBtn.addEventListener('click', () => {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        signInWithEmailAndPassword(auth, email, password)
+            .then(() => {
+                statusMsg.innerText = "Success!";
+                statusMsg.style.color = "green";
+            })
+            .catch((error) => {
+                statusMsg.innerText = error.message;
+                statusMsg.style.color = "red";
+            });
+    });
+</script>
 <!DOCTYPE html>
 <html lang="hi">
 <head>
